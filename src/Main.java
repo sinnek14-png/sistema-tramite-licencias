@@ -2,9 +2,9 @@ public class Main {
     public static void main(String[] args) {
         // Probar conexión a SQL y lectura de datos
         ConexionDB.consultarCiudadanos();
-
         // Flujo orientado a objetos existente...
         System.out.println("\n--- INICIANDO TRÁMITE POO ---");
+        
         // 1. Actores y Tipo de Licencia
         Ciudadano ciudadano = new Ciudadano(1, "Ana", "López", "LOPA950101MDFXXX", "ana@email.com", "Av. Insurgentes 123", "5551234567");
         System.out.println("Objeto Java creado para: " + ciudadano.obtenerNombreCompleto());
