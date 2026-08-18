@@ -1,21 +1,21 @@
 public class Main {
     public static void main(String[] args) {
-        // Probar conexión a SQL y lectura de datos
-        ConexionDB.consultarCiudadanos();
-        // Flujo orientado a objetos existente...
-        System.out.println("\n--- INICIANDO TRÁMITE POO ---");
+        // 1. Prueba de Lectura desde la Base de Datos SQL (Persistencia)
+        System.out.println("=== 1. LECTURA DESDE BASE DE DATOS SQL ===");
+        ConexionBD.consultarCiudadanos();
+
+        System.out.println("\n=== 2. PROCESAMIENTO EN LÓGICA DE OBJETOS (JAVA) ===");
         
-        // 1. Actores y Tipo de Licencia
+        // 2. Actores y Tipo de Licencia
         Ciudadano ciudadano = new Ciudadano(1, "Ana", "López", "LOPA950101MDFXXX", "ana@email.com", "Av. Insurgentes 123", "5551234567");
-        System.out.println("Objeto Java creado para: " + ciudadano.obtenerNombreCompleto());
         ServidorPublico operador = new ServidorPublico(10, "Carlos", "Gómez", "GOMC800505HDFYYY", "carlos@gob.mx", "EMP-459", "Ventanilla 3");
         TipoLicencia tipoA = new TipoLicencia(101, "Tipo A (Automovilista)", 3, 1040.00);
 
-        // 2. Pago y Solicitud
+        // 3. Pago y Solicitud
         Pago pago = new Pago(201, tipoA.getCosto(), "FOL-2026-889");
         SolicitudLicencia solicitud = new SolicitudLicencia(5001, ciudadano, tipoA, pago);
 
-        // 3. Requisitos y Documentos Adjuntos
+        // 4. Requisitos y Documentos Adjuntos
         Requisito reqINE = new Requisito(1, "Identificación Oficial (INE)", true);
         DocumentoAdjunto docINE = new DocumentoAdjunto(1, "ine_ana.pdf", "https://docs.gob.mx/ine_ana.pdf", "PDF");
         reqINE.adjuntarDocumento(docINE);
@@ -27,10 +27,10 @@ public class Main {
         solicitud.agregarRequisito(reqINE);
         solicitud.agregarRequisito(reqComprobante);
 
-        // 4. Registrar Pago
+        // 5. Registrar Pago
         pago.registrarPago();
 
-        // 5. Aplicar Exámenes
+        // 6. Aplicar y Calificar Exámenes
         ExamenConduccion exTeorico = new ExamenConduccion(1, "Teórico");
         ExamenConduccion exPractico = new ExamenConduccion(2, "Práctico");
         
@@ -40,12 +40,15 @@ public class Main {
         solicitud.agregarExamen(exTeorico);
         solicitud.agregarExamen(exPractico);
 
-        // 6. Evaluación Final
+        // 7. Evaluación Integral y Dictaminación
         System.out.println("\n--- EVALUACIÓN DEL TRÁMITE ---");
         if (solicitud.evaluarElegibilidad()) {
             operador.dictaminarSolicitud(solicitud, "LICENCIA_EMITIDA");
         } else {
             operador.dictaminarSolicitud(solicitud, "RECHAZADO");
         }
+
+        // 8. Consulta del Estado por el Ciudadano
+        solicitud.consultarEstadoTramite(solicitud);
     }
 }

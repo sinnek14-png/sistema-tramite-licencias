@@ -19,7 +19,9 @@ public class SolicitudLicencia {
         this.requisitos = new ArrayList<>();
         this.examenes = new ArrayList<>();
     }
-
+    public void consultarEstadoTramite(SolicitudLicencia solicitud) {
+    System.out.println("Estado del trámite: " + this.getEstado());
+}
     public void agregarRequisito(Requisito requisito) {
         this.requisitos.add(requisito);
     }

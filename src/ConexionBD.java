@@ -4,8 +4,16 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class ConexionDB {
+public class ConexionBD {
     private static final String URL = "jdbc:sqlite:tramites.db";
+
+    static {
+        try {
+            Class.forName("org.sqlite.JDBC");
+        } catch (ClassNotFoundException e) {
+            System.err.println("Driver SQLite no encontrado: " + e.getMessage());
+        }
+    }
 
     public static Connection conectar() {
         Connection conn = null;
